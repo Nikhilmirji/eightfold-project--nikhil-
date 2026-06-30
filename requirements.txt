@@ -1,0 +1,6 @@
+pdfplumber
+phonenumbers
+python-dateutil
+rapidfuzz
+pydantic
+pytest

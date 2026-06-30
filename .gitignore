@@ -1,0 +1,21 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Pipeline Log and Output Data
+pipeline.log
+output/
+sample_input/
+tests/*.json
+tests/*.csv
+tests/*.pdf
+
+# OS generated files
+.DS_Store
+Thumbs.db

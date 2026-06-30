@@ -1,0 +1,112 @@
+{
+  "source_priorities": {
+    "ats_json": 5,
+    "resume_pdf": 4,
+    "recruiter_csv": 3,
+    "linkedin": 2,
+    "github": 1
+  },
+  "source_reliability": {
+    "ats_json": 0.95,
+    "resume_pdf": 0.85,
+    "recruiter_csv": 0.80,
+    "linkedin": 0.70,
+    "github": 0.60
+  },
+  "extraction_reliability": {
+    "direct_json": 1.0,
+    "csv_mapping": 0.9,
+    "regex": 0.85,
+    "section_heuristic": 0.8,
+    "dictionary_match": 0.7,
+    "global_search": 0.6,
+    "heuristic": 0.5
+  },
+  "csv_mapping": {
+    "name": ["Candidate Name", "Name", "Full Name", "Candidate"],
+    "emails": ["Email", "Mail ID", "Email Address", "Candidate Email"],
+    "phones": ["Phone", "Phone Number", "Contact Number", "Mobile", "Telephone", "Mobile Number"],
+    "skills": ["Skills", "Key Skills", "Technologies", "Expertise", "Primary Skills"],
+    "location": ["Location", "Address", "City", "Candidate Location"],
+    "certifications": ["Certifications", "Certificates"]
+  },
+  "ats_mapping": {
+    "name": "profile.fullName",
+    "emails": "profile.contact.primaryEmail",
+    "phones": "profile.contact.phone",
+    "skills": "profile.skills",
+    "education": "profile.education",
+    "experience": "profile.experience",
+    "location": "profile.location",
+    "certifications": "profile.certifications"
+  },
+  "resume_parser": {
+    "headings": {
+      "education": ["education", "academic background", "academic history", "study", "university", "schooling", "qualifications", "degree"],
+      "skills": ["skills", "technical skills", "technologies", "key skills", "languages", "tools", "expertise", "competencies"],
+      "experience": ["experience", "work history", "employment", "professional experience", "work experience", "career", "employment history"],
+      "projects": ["projects", "personal projects", "key projects", "academic projects"],
+      "certifications": ["certifications", "certificates", "courses", "licenses"]
+    },
+    "skills_list": [
+      "python", "javascript", "typescript", "java", "c++", "c#", "go", "rust", "ruby", "php",
+      "html", "css", "react", "angular", "vue", "node.js", "nodejs", "express", "django", "flask",
+      "fastapi", "spring", "sql", "postgresql", "mysql", "mongodb", "redis", "elasticsearch",
+      "aws", "azure", "gcp", "docker", "kubernetes", "git", "ci/cd", "machine learning",
+      "deep learning", "nlp", "tensorflow", "pytorch", "pandas", "numpy", "scikit-learn"
+    ]
+  },
+  "normalization": {
+    "skills_aliases": {
+      "nodejs": "Node.js",
+      "node.js": "Node.js",
+      "js": "JavaScript",
+      "javascript": "JavaScript",
+      "ts": "TypeScript",
+      "typescript": "TypeScript",
+      "py": "Python",
+      "python": "Python",
+      "aws": "Amazon Web Services",
+      "gcp": "Google Cloud Platform"
+    },
+    "companies_aliases": {
+      "google inc": "Google",
+      "google llc": "Google",
+      "google": "Google",
+      "microsoft corp": "Microsoft",
+      "microsoft corporation": "Microsoft",
+      "microsoft": "Microsoft",
+      "amazon.com": "Amazon",
+      "amazon": "Amazon",
+      "meta platforms": "Meta",
+      "facebook": "Meta"
+    },
+    "locations_aliases": {
+      "sf": "San Francisco, CA",
+      "san francisco": "San Francisco, CA",
+      "nyc": "New York City, NY",
+      "new york": "New York City, NY",
+      "london": "London, UK",
+      "bangalore": "Bengaluru, India",
+      "bengaluru": "Bengaluru, India"
+    }
+  },
+  "entity_resolution": {
+    "weights": {
+      "email": 0.50,
+      "phone": 0.20,
+      "linkedin": 0.10,
+      "github": 0.05,
+      "name": 0.15
+    },
+    "threshold": 0.85
+  },
+  "projection": {
+    "fields": ["name", "emails", "phones", "skills", "education", "experience", "location", "certifications", "provenance", "confidence"],
+    "rename": {
+      "emails": "email_addresses",
+      "phones": "phone_numbers",
+      "location": "current_location"
+    }
+  }
+}
